@@ -1,0 +1,21 @@
+# Arquivo: render.yaml
+services:
+  - type: web
+    name: nebula-agent
+    env: python
+    # Diretório onde o código está (deve ser a raiz do seu repositório)
+    rootDir: ./
+    # Comando de Build para instalar as dependências
+    buildCommand: "pip install -r requirements.txt"
+    # Comando de Início para rodar o servidor Uvicorn/FastAPI
+    startCommand: "uvicorn application:app --host 0.0.0.0 --port $PORT"
+    # Plano Gratuito (ideal para o seu caso)
+    plan: free
+    # Variáveis de Ambiente (CRÍTICO para o funcionamento do Agente)
+    envVars:
+      # Sua chave de API do OpenAI é necessária para o Agente funcionar
+      - key: OPENAI_API_KEY
+        sync: false
+      # Variável para definir o modelo LLM (opcional, mas recomendado)
+      - key: LLM_MODEL
+        value: gpt-4.1-mini # Use um modelo de baixo custo para o Free Tier
